@@ -12,8 +12,8 @@ export function SetupScreen({ missingKeys }: SetupScreenProps) {
         Finish local setup
       </h1>
       <p className="mt-4 max-w-xl text-lg leading-8 text-[var(--muted)]">
-        Borrow what you need. Lend what you don&apos;t. Add the Clerk and Convex
-        keys below, then restart the dev server.
+        Borrow what you need. Lend what you don&apos;t. Add the missing keys
+        below, then restart the dev server.
       </p>
       <ul className="mt-8 space-y-2 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6">
         {missingKeys.map((key) => (
