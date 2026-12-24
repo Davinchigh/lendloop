@@ -1,0 +1,101 @@
+{
+  "name": "LendLoop Request Notification",
+  "nodes": [
+    {
+      "id": "webhook-request",
+      "name": "Loan Event Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 300],
+      "webhookId": "lendloop-request",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lendloop-request",
+        "responseMode": "lastNode",
+        "options": {
+          "rawBody": true
+        }
+      }
+    },
+    {
+      "id": "verify-hmac",
+      "name": "Verify HMAC",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [260, 300],
+      "parameters": {
+        "jsCode": "const crypto = require('crypto');\nconst secret = $env.LENDLOOP_WEBHOOK_SECRET;\nconst item = $input.first().json;\nconst headers = item.headers || {};\nconst timestamp = headers['x-lendloop-timestamp'] || headers['X-LendLoop-Timestamp'];\nconst signature = String(headers['x-lendloop-signature'] || headers['X-LendLoop-Signature'] || '').replace(/^sha256=/, '');\nconst rawBody = typeof item.rawBody === 'string' ? item.rawBody : JSON.stringify(item.body || {});\nconst path = $env.N8N_WEBHOOK_PATH || '/webhook/lendloop-request';\n\nif (!secret || !timestamp || !signature) {\n  throw new Error('Missing LendLoop signature headers or secret');\n}\n\nconst parsedTimestamp = Number(timestamp);\nif (!Number.isFinite(parsedTimestamp) || Math.abs(Date.now() - parsedTimestamp) > 5 * 60 * 1000) {\n  throw new Error('Stale or invalid LendLoop timestamp');\n}\n\nconst payload = `${timestamp}.POST.${path}.${rawBody}`;\nconst expected = crypto.createHmac('sha256', secret).update(payload).digest('hex');\nconst expectedBuffer = Buffer.from(expected);\nconst incomingBuffer = Buffer.from(signature);\nif (expectedBuffer.length !== incomingBuffer.length || !crypto.timingSafeEqual(expectedBuffer, incomingBuffer)) {\n  throw new Error('Invalid LendLoop signature');\n}\n\nconst body = typeof item.body === 'string' ? JSON.parse(item.body) : (item.body || item);\nreturn [{\n  json: {\n    loanId: body.loanId,\n    toolName: body.toolName,\n    status: body.status,\n    startDate: body.startDate,\n    endDate: body.endDate,\n    recipientDisplayName: body.recipientDisplayName,\n    idempotencyKey: body.idempotencyKey\n  }\n}];"
+      }
+    },
+    {
+      "id": "log-notification",
+      "name": "Log Minimal Notification",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [520, 300],
+      "parameters": {
+        "jsCode": "const event = $input.first().json;\nconst summary = `Notify ${event.recipientDisplayName}: ${event.toolName} is ${event.status} for ${event.startDate} to ${event.endDate}`;\nconsole.log(summary);\nreturn [{ json: { ...event, summary } }];"
+      }
+    },
+    {
+      "id": "sign-writeback",
+      "name": "Sign Delivery Receipt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [780, 300],
+      "parameters": {
+        "jsCode": "const crypto = require('crypto');\nconst event = $input.first().json;\nconst secret = $env.LENDLOOP_WEBHOOK_SECRET;\nconst siteUrl = $env.CONVEX_SITE_URL;\nif (!secret || !siteUrl) {\n  throw new Error('CONVEX_SITE_URL and LENDLOOP_WEBHOOK_SECRET must be set');\n}\nconst body = JSON.stringify({\n  loanId: event.loanId,\n  idempotencyKey: event.idempotencyKey,\n  status: 'logged'\n});\nconst timestamp = String(Date.now());\nconst path = '/api/n8n/notification-status';\nconst payload = `${timestamp}.POST.${path}.${body}`;\nconst signature = crypto.createHmac('sha256', secret).update(payload).digest('hex');\nreturn [{\n  json: {\n    url: `${siteUrl.replace(/\\/$/, '')}${path}`,\n    body,\n    timestamp,\n    signature\n  }\n}];"
+      }
+    },
+    {
+      "id": "post-writeback",
+      "name": "Record Delivery",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1040, 300],
+      "retryOnFail": true,
+      "maxTries": 4,
+      "waitBetweenTries": 2000,
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.url }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Content-Type", "value": "application/json" },
+            { "name": "X-LendLoop-Timestamp", "value": "={{ $json.timestamp }}" },
+            { "name": "X-LendLoop-Signature", "value": "={{ $json.signature }}" }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ $json.body }}",
+        "options": {
+          "timeout": 10000
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Loan Event Webhook": {
+      "main": [[{ "node": "Verify HMAC", "type": "main", "index": 0 }]]
+    },
+    "Verify HMAC": {
+      "main": [[{ "node": "Log Minimal Notification", "type": "main", "index": 0 }]]
+    },
+    "Log Minimal Notification": {
+      "main": [[{ "node": "Sign Delivery Receipt", "type": "main", "index": 0 }]]
+    },
+    "Sign Delivery Receipt": {
+      "main": [[{ "node": "Record Delivery", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "errorWorkflow": "LendLoop Error Handler"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}
