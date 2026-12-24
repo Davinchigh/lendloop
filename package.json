@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit && tsc --noEmit -p convex",
-    "test": "vitest run",
+    "test": "vitest run && node scripts/validate-n8n-workflows.mjs",
     "test:watch": "vitest"
   },
   "dependencies": {
