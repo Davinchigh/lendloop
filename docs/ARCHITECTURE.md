@@ -47,7 +47,7 @@ Authenticated pages are client components wrapped in a shared app shell. The pub
 ### UI boundaries
 
 - `components/` holds presentational and page-level React components.
-- `lib/` holds frontend-only helpers: environment detection, date display, and status labels.
+- `lib/` holds frontend-only helpers: environment detection, date display, status labels, and local tool photo lookup.
 - Domain rules such as "can this user approve this loan" do not live in the UI. The UI may hide a button, but Convex still rejects the call.
 
 The visual system is documented in `docs/DESIGN.md`. Status is shown with text badges, not color alone. Copy avoids em-dashes.
