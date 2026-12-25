@@ -4,7 +4,7 @@ Borrow what you need. Lend what you don't.
 
 LendLoop is a neighborhood tool-lending board. Neighbors list tools, request to borrow them for a date range, and track each loan until it comes back. Visitors can see which tools are available. They cannot see who owns them.
 
-The design notes live in `docs/ARCHITECTURE.md` and `docs/DECISIONS.md`.
+The design notes live in `docs/ARCHITECTURE.md`, `docs/DECISIONS.md`, and `docs/DESIGN.md`.
 
 ## Stack
 

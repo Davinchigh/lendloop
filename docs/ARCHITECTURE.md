@@ -50,7 +50,7 @@ Authenticated pages are client components wrapped in a shared app shell. The pub
 - `lib/` holds frontend-only helpers: environment detection, date display, and status labels.
 - Domain rules such as "can this user approve this loan" do not live in the UI. The UI may hide a button, but Convex still rejects the call.
 
-The visual system uses a warm paper background, slate ink, and a forest accent. Status is shown with text badges, not color alone. Copy avoids em-dashes.
+The visual system is documented in `docs/DESIGN.md`. Status is shown with text badges, not color alone. Copy avoids em-dashes.
 
 ## Backend and Convex functions
 
