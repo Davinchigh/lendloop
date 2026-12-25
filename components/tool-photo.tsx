@@ -41,13 +41,18 @@ export function ToolPhoto({
           (variant === "thumb" ? "160px" : "(max-width: 768px) 100vw, 420px")
         }
         className="tool-photo-zoom object-cover"
+        priority={variant === "card"}
         onError={() => {
           if (src !== fallback) {
             setFailedSrc(resolved);
           }
         }}
       />
-      {pill ? <span className="photo-pill">{pill}</span> : null}
+      {pill ? (
+        <span className="photo-pill backdrop-blur-[16px] backdrop-saturate-150">
+          {pill}
+        </span>
+      ) : null}
     </div>
   );
 }

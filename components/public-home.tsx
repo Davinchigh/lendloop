@@ -28,8 +28,8 @@ export function PublicHome() {
 
   return (
     <div className="min-h-screen">
-      <header className="sticky top-0 z-10 px-4 pt-4">
-        <div className="liquid-glass liquid-glass-nav mx-auto flex w-full max-w-6xl items-center justify-between rounded-[24px] px-5 py-4">
+      <header className="fixed inset-x-0 top-0 z-10 px-4 pt-4">
+        <div className="liquid-glass liquid-glass-nav mx-auto flex w-full max-w-6xl items-center justify-between rounded-[24px] px-5 py-4 backdrop-blur-[24px] backdrop-saturate-[1.8]">
           <p className="font-serif text-2xl">LendLoop</p>
           <Show when="signed-out">
             <SignInButton mode="modal">
@@ -44,19 +44,19 @@ export function PublicHome() {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-6xl px-6 py-16">
+      <main className="mx-auto w-full max-w-6xl px-6 pb-10 pt-28">
         <p className="text-sm font-medium tracking-[0.18em] text-[var(--forest)] uppercase">
           Neighborhood tools
         </p>
-        <h1 className="mt-4 max-w-2xl font-serif text-5xl leading-tight text-[var(--ink)]">
+        <h1 className="mt-3 max-w-2xl font-serif text-5xl leading-tight text-[var(--ink)]">
           Borrow what you need. Lend what you don&apos;t.
         </h1>
-        <p className="mt-5 max-w-xl text-lg leading-8 text-[var(--muted)]">
+        <p className="mt-4 max-w-xl text-lg leading-8 text-[var(--muted)]">
           See which tools are free to borrow. Owner names and contact details
           stay private until you sign in.
         </p>
 
-        <section className="mt-12">
+        <section className="mt-8">
           <h2 className="font-serif text-2xl">Available now</h2>
           <FilterBar
             category={category}
