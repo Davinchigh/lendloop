@@ -1,11 +1,12 @@
 "use client";
 
-import { Show, SignInButton, UserButton } from "@clerk/nextjs";
+import { Show, SignInButton } from "@clerk/nextjs";
 import { useQuery } from "convex/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { api } from "@/convex/_generated/api";
+import { AccountChip } from "./account-chip";
 import { EnsureUser } from "./ensure-user";
 import { SlidingLens } from "./sliding-lens";
 import { UiButton } from "./ui-button";
@@ -26,7 +27,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     <div className="min-h-screen">
       <EnsureUser />
       <header className="sticky top-0 z-10 px-4 pt-4">
-        <div className="liquid-glass mx-auto flex w-full max-w-6xl flex-col gap-4 rounded-[24px] px-5 py-4 md:flex-row md:items-center md:justify-between">
+        <div className="liquid-glass liquid-glass-nav mx-auto flex w-full max-w-6xl flex-col gap-4 rounded-[24px] px-5 py-4 md:flex-row md:items-center md:justify-between">
           <Link href="/" className="font-serif text-2xl text-[var(--ink)]">
             LendLoop
           </Link>
@@ -39,8 +40,8 @@ export function AppShell({ children }: { children: ReactNode }) {
                     key={item.href}
                     href={item.href}
                     data-lens-key={item.href}
-                    className={`relative z-10 rounded-full px-3 py-1.5 text-sm transition-colors duration-200 ${
-                      active ? "text-white" : "text-[var(--muted)]"
+                    className={`nav-link relative z-10 rounded-full px-3 py-1.5 text-sm ${
+                      active ? "is-active text-white" : "text-[var(--muted)]"
                     }`}
                   >
                     {item.label}
@@ -54,7 +55,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               </SignInButton>
             </Show>
             <Show when="signed-in">
-              <UserButton />
+              <AccountChip />
             </Show>
           </nav>
         </div>

@@ -88,7 +88,7 @@ export function ToolsBoard() {
             No tools match that search.
           </p>
         ) : (
-          <ul className="mt-8 grid gap-5 md:grid-cols-2">
+          <ul className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             {visible.map((tool, index) => (
               <ToolCard
                 key={tool._id}

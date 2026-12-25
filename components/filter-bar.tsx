@@ -68,8 +68,8 @@ function FilterChip({
     <button
       type="button"
       data-lens-key={lensKey}
-      className={`relative z-10 rounded-full px-3 py-1.5 text-sm transition-colors duration-200 ${
-        active ? "text-white" : "text-[var(--muted)]"
+      className={`nav-link relative z-10 rounded-full px-3 py-1.5 text-sm ${
+        active ? "is-active text-white" : "text-[var(--muted)]"
       }`}
       onClick={onClick}
     >
