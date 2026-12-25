@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, Source_Sans_3 } from "next/font/google";
+import { AmbientCanvas } from "@/components/ambient-canvas";
 import { Providers } from "@/components/providers";
 import { SetupScreen } from "@/components/setup-screen";
 import { isAppConfigured, missingConfigKeys } from "@/lib/config";
@@ -33,11 +34,14 @@ export default function RootLayout({
       className={`${sourceSans.variable} ${fraunces.variable} h-full antialiased`}
     >
       <body className="min-h-full">
-        {configured ? (
-          <Providers>{children}</Providers>
-        ) : (
-          <SetupScreen missingKeys={missingConfigKeys()} />
-        )}
+        <AmbientCanvas />
+        <div className="app-frame">
+          {configured ? (
+            <Providers>{children}</Providers>
+          ) : (
+            <SetupScreen missingKeys={missingConfigKeys()} />
+          )}
+        </div>
       </body>
     </html>
   );
