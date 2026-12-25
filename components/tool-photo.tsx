@@ -29,6 +29,8 @@ export function ToolPhoto({
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const src = failedSrc === resolved ? fallback : resolved;
   const frameClass = variant === "thumb" ? "tool-thumb" : "tool-photo";
+  const pillTone =
+    pill === "Borrowed" ? "is-borrowed" : pill === "Available" ? "is-available" : "";
 
   return (
     <div className={frameClass}>
@@ -49,7 +51,10 @@ export function ToolPhoto({
         }}
       />
       {pill ? (
-        <span className="photo-pill backdrop-blur-[16px] backdrop-saturate-150">
+        <span className="photo-pill">
+          {pillTone ? (
+            <span className={`photo-pill-dot ${pillTone}`} aria-hidden="true" />
+          ) : null}
           {pill}
         </span>
       ) : null}

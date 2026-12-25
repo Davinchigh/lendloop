@@ -2,7 +2,11 @@
 
 import { useMutation, useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api";
-import { formatDateRange, mutationErrorMessage } from "@/lib/format";
+import {
+  formatDateRange,
+  loanStatusNote,
+  mutationErrorMessage,
+} from "@/lib/format";
 import { AppShell } from "./app-shell";
 import { AuthGate, useSignedIn } from "./auth-gate";
 import { NeighborChip } from "./neighbor-chip";
@@ -34,6 +38,12 @@ export function AdminConsole() {
     }
   }
 
+  const totalTools = tools?.length ?? 0;
+  const activeLoans =
+    loans?.filter((loan) => loan.status === "approved").length ?? 0;
+  const trustedLenders =
+    lenders?.filter((lender) => lender.trustedLender).length ?? 0;
+
   return (
     <AppShell>
       <AuthGate>
@@ -47,6 +57,21 @@ export function AdminConsole() {
 
         {me?.role === "admin" ? (
           <div className="mt-8 grid gap-10">
+            <div className="liquid-glass admin-stats">
+              <div className="admin-stat">
+                <p className="text-sm text-[var(--muted)]">Total Tools</p>
+                <p className="admin-stat-value mt-1">{totalTools}</p>
+              </div>
+              <div className="admin-stat">
+                <p className="text-sm text-[var(--muted)]">Active Loans</p>
+                <p className="admin-stat-value mt-1">{activeLoans}</p>
+              </div>
+              <div className="admin-stat">
+                <p className="text-sm text-[var(--muted)]">Trusted Lenders</p>
+                <p className="admin-stat-value mt-1">{trustedLenders}</p>
+              </div>
+            </div>
+
             <section>
               <h2 className="font-serif text-2xl">All loans</h2>
               <ul className="mt-4 grid gap-3">
@@ -57,18 +82,25 @@ export function AdminConsole() {
                     style={{ ["--stagger" as string]: index }}
                   >
                     <ToolPhoto name={loan.toolName} variant="thumb" />
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2">
+                    <div className="admin-row-body min-w-0">
+                      <div className="work-card-heading">
                         <p className="font-medium">{loan.toolName}</p>
-                        <StatusTrack status={loan.status} />
-                      </div>
-                      <div className="mt-2 flex flex-wrap items-center gap-2">
-                        <span className="date-pill">
+                        <span className="date-pill work-card-kicker">
                           {formatDateRange(loan.startDate, loan.endDate)}
                         </span>
+                      </div>
+                      <div className="mt-2 flex w-full flex-wrap items-center gap-2">
                         <NeighborChip name={loan.borrowerDisplayName} />
                         <span className="text-sm text-[var(--muted)]">from</span>
                         <NeighborChip name={loan.lenderDisplayName} />
+                      </div>
+                      <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
+                        {loanStatusNote(loan.status, "admin")}
+                      </p>
+                    </div>
+                    <div className="admin-row-side">
+                      <div className="work-card-panel">
+                        <StatusTrack status={loan.status} />
                       </div>
                     </div>
                   </li>
@@ -90,26 +122,31 @@ export function AdminConsole() {
                       category={tool.category}
                       variant="thumb"
                     />
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <p className="font-medium">{tool.name}</p>
-                        {tool.trustedLender ? <TrustedBadge /> : null}
+                    <div className="admin-row-body min-w-0">
+                      <div className="work-card-heading">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <p className="font-medium">{tool.name}</p>
+                          {tool.trustedLender ? <TrustedBadge /> : null}
+                        </div>
                       </div>
-                      <p className="mt-1 text-sm text-[var(--muted)]">
-                        {tool.category}
-                      </p>
-                      <div className="mt-2">
+                      <div className="mt-3 flex w-full flex-wrap items-center gap-2">
                         <NeighborChip name={tool.ownerDisplayName} />
+                        <p className="eyebrow-pill">{tool.category}</p>
                       </div>
                     </div>
-                    <UiButton
-                      variant="danger"
-                      onClick={() =>
-                        void run(() => removeListing({ toolId: tool._id }))
-                      }
-                    >
-                      Remove listing
-                    </UiButton>
+                    <div className="admin-row-side">
+                      <div className="work-card-panel">
+                        <p className="text-sm text-[var(--muted)]">Manage listing</p>
+                        <UiButton
+                          variant="danger"
+                          onClick={() =>
+                            void run(() => removeListing({ toolId: tool._id }))
+                          }
+                        >
+                          Remove listing
+                        </UiButton>
+                      </div>
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -121,27 +158,38 @@ export function AdminConsole() {
                 {lenders?.map((lender, index) => (
                   <li
                     key={lender._id}
-                    className="admin-row cascade-item"
+                    className="admin-row is-lender cascade-item"
                     style={{ ["--stagger" as string]: index }}
                   >
-                    <NeighborChip name={lender.displayName} />
-                    {lender.trustedLender ? <TrustedBadge /> : null}
-                    <div className="ml-auto">
-                      <UiButton
-                        variant="secondary"
-                        onClick={() =>
-                          void run(() =>
-                            setTrustedLender({
-                              userId: lender._id,
-                              trustedLender: !lender.trustedLender,
-                            }),
-                          )
-                        }
-                      >
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <NeighborChip name={lender.displayName} />
+                        {lender.trustedLender ? <TrustedBadge /> : null}
+                      </div>
+                      <p className="mt-2 text-sm text-[var(--muted)]">
                         {lender.trustedLender
-                          ? "Remove Trusted Lender"
-                          : "Mark Trusted Lender"}
-                      </UiButton>
+                          ? "Trusted neighborhood lender."
+                          : "Neighborhood lender."}
+                      </p>
+                    </div>
+                    <div className="admin-row-side">
+                      <div className="work-card-panel">
+                        <UiButton
+                          variant="secondary"
+                          onClick={() =>
+                            void run(() =>
+                              setTrustedLender({
+                                userId: lender._id,
+                                trustedLender: !lender.trustedLender,
+                              }),
+                            )
+                          }
+                        >
+                          {lender.trustedLender
+                            ? "Remove Trusted Lender"
+                            : "Mark Trusted Lender"}
+                        </UiButton>
+                      </div>
                     </div>
                   </li>
                 ))}

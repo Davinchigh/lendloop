@@ -88,7 +88,7 @@ export function ToolsBoard() {
             No tools match that search.
           </p>
         ) : (
-          <ul className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <ul className="mt-8 grid items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">
             {visible.map((tool, index) => (
               <ToolCard
                 key={tool._id}
@@ -101,11 +101,17 @@ export function ToolsBoard() {
                 trustedLender={tool.trustedLender}
                 stagger={index}
                 actions={
-                  !tool.isOwn && tool.available ? (
+                  tool.isOwn ? (
+                    <span className="date-pill card-footer-note">Your listing</span>
+                  ) : tool.available ? (
                     <UiButton onClick={() => setActiveTool(tool._id)}>
                       Request to borrow
                     </UiButton>
-                  ) : null
+                  ) : (
+                    <span className="date-pill card-footer-note">
+                      Currently borrowed
+                    </span>
+                  )
                 }
               />
             ))}

@@ -35,25 +35,25 @@ export function ToolCard({
 
   return (
     <li
-      className="market-card cascade-item"
+      className="market-card cascade-item flex h-full flex-col"
       style={{ ["--stagger" as string]: stagger }}
     >
       <ToolPhoto name={name} category={category} pill={pill} />
-      <div className="flex flex-col gap-3 p-5">
-        <div>
-          <p className="eyebrow-pill">{category}</p>
-          <div className="mt-3 flex flex-wrap items-center gap-2">
-            <h2 className="text-xl font-medium">{name}</h2>
-            {trustedLender ? <TrustedBadge /> : null}
-          </div>
-          {meta ? (
-            <p className="mt-2 text-sm text-[var(--muted)]">{meta}</p>
-          ) : null}
-          {description ? (
-            <p className="mt-3 max-w-2xl leading-7">{description}</p>
-          ) : null}
+      <div className="flex flex-1 flex-col p-5">
+        <p className="eyebrow-pill self-start">{category}</p>
+        <div className="mt-3 flex min-h-8 flex-wrap items-center gap-2">
+          <h2 className="text-xl font-medium">{name}</h2>
+          {trustedLender ? <TrustedBadge /> : null}
         </div>
-        {actions ? <div className="mt-1 flex flex-wrap gap-2">{actions}</div> : null}
+        {meta ? (
+          <p className="mt-2 text-sm text-[var(--muted)]">{meta}</p>
+        ) : null}
+        <p className="mt-3 line-clamp-2 min-h-[3.5rem] leading-7">
+          {description ?? ""}
+        </p>
+        <div className="mt-auto flex h-[2.15rem] flex-wrap items-center gap-2 pt-4 box-content">
+          {actions}
+        </div>
       </div>
     </li>
   );
