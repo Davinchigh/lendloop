@@ -3,6 +3,7 @@
 import { SignInButton } from "@clerk/nextjs";
 import { useConvexAuth } from "convex/react";
 import type { ReactNode } from "react";
+import { UiButton } from "./ui-button";
 
 type AuthGateProps = {
   children: ReactNode;
@@ -17,15 +18,13 @@ export function AuthGate({ children }: AuthGateProps) {
 
   if (!isAuthenticated) {
     return (
-      <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-8">
+      <div className="frost-panel rounded-[20px] p-8">
         <p className="text-lg text-[var(--ink)]">Sign in to lend or borrow.</p>
         <p className="mt-2 text-[var(--muted)]">
           The board is private to neighbors who have an account.
         </p>
         <SignInButton mode="modal">
-          <button className="mt-5 rounded-full bg-[var(--forest)] px-4 py-2 text-sm text-white">
-            Sign in to lend or borrow
-          </button>
+          <UiButton className="mt-5">Sign in to lend or borrow</UiButton>
         </SignInButton>
       </div>
     );

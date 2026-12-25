@@ -7,6 +7,8 @@ import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { api } from "@/convex/_generated/api";
 import { EnsureUser } from "./ensure-user";
+import { SlidingLens } from "./sliding-lens";
+import { UiButton } from "./ui-button";
 
 const NAV = [
   { href: "/tools", label: "All Tools" },
@@ -18,46 +20,37 @@ const NAV = [
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const me = useQuery(api.users.current);
+  const items = me?.role === "admin" ? [...NAV, { href: "/admin", label: "Admin Console" }] : NAV;
 
   return (
     <div className="min-h-screen">
       <EnsureUser />
-      <header className="border-b border-[var(--line)] bg-[var(--surface)]">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-6 py-5 md:flex-row md:items-center md:justify-between">
+      <header className="sticky top-0 z-10 px-4 pt-4">
+        <div className="liquid-glass mx-auto flex w-full max-w-6xl flex-col gap-4 rounded-[24px] px-5 py-4 md:flex-row md:items-center md:justify-between">
           <Link href="/" className="font-serif text-2xl text-[var(--ink)]">
             LendLoop
           </Link>
           <nav className="flex flex-wrap items-center gap-2">
-            {NAV.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`rounded-full px-3 py-1.5 text-sm ${
-                  pathname === item.href
-                    ? "bg-[var(--forest)] text-white"
-                    : "text-[var(--muted)] hover:bg-[var(--paper-strong)]"
-                }`}
-              >
-                {item.label}
-              </Link>
-            ))}
-            {me?.role === "admin" ? (
-              <Link
-                href="/admin"
-                className={`rounded-full px-3 py-1.5 text-sm ${
-                  pathname === "/admin"
-                    ? "bg-[var(--forest)] text-white"
-                    : "text-[var(--muted)] hover:bg-[var(--paper-strong)]"
-                }`}
-              >
-                Admin Console
-              </Link>
-            ) : null}
+            <SlidingLens activeKey={pathname}>
+              {items.map((item) => {
+                const active = pathname === item.href;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    data-lens-key={item.href}
+                    className={`relative z-10 rounded-full px-3 py-1.5 text-sm transition-colors duration-200 ${
+                      active ? "text-white" : "text-[var(--muted)]"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </SlidingLens>
             <Show when="signed-out">
               <SignInButton mode="modal">
-                <button className="rounded-full bg-[var(--forest)] px-4 py-1.5 text-sm text-white">
-                  Sign in to lend or borrow
-                </button>
+                <UiButton className="px-4 py-1.5">Sign in to lend or borrow</UiButton>
               </SignInButton>
             </Show>
             <Show when="signed-in">
