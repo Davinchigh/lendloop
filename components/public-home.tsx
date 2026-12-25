@@ -3,28 +3,41 @@
 import { Show, SignInButton } from "@clerk/nextjs";
 import { useQuery } from "convex/react";
 import Link from "next/link";
+import { useMemo, useState } from "react";
 import { api } from "@/convex/_generated/api";
+import { matchesQuery } from "@/lib/search";
+import { FilterBar } from "./filter-bar";
+import { PublicToolCard } from "./public-tool-card";
+import { UiButton } from "./ui-button";
 
 export function PublicHome() {
   const tools = useQuery(api.tools.listPublicAvailable);
+  const [category, setCategory] = useState("");
+  const [query, setQuery] = useState("");
+
+  const visible = useMemo(() => {
+    if (!tools) {
+      return [];
+    }
+    return tools.filter((tool) => {
+      const categoryOk = !category || tool.category === category;
+      const queryOk = matchesQuery(`${tool.name} ${tool.category}`, query);
+      return categoryOk && queryOk;
+    });
+  }, [category, query, tools]);
 
   return (
     <div className="min-h-screen">
-      <header className="border-b border-[var(--line)] bg-[var(--surface)]">
-        <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-6 py-5">
+      <header className="sticky top-0 z-10 px-4 pt-4">
+        <div className="liquid-glass mx-auto flex w-full max-w-5xl items-center justify-between rounded-[24px] px-5 py-4">
           <p className="font-serif text-2xl">LendLoop</p>
           <Show when="signed-out">
             <SignInButton mode="modal">
-              <button className="rounded-full bg-[var(--forest)] px-4 py-2 text-sm text-white">
-                Sign in to lend or borrow
-              </button>
+              <UiButton>Sign in to lend or borrow</UiButton>
             </SignInButton>
           </Show>
           <Show when="signed-in">
-            <Link
-              href="/tools"
-              className="rounded-full bg-[var(--forest)] px-4 py-2 text-sm text-white"
-            >
+            <Link href="/tools" className="btn btn-primary">
               Open the board
             </Link>
           </Show>
@@ -45,24 +58,29 @@ export function PublicHome() {
 
         <section className="mt-12">
           <h2 className="font-serif text-2xl">Available now</h2>
+          <FilterBar
+            category={category}
+            query={query}
+            onCategoryChange={setCategory}
+            onQueryChange={setQuery}
+          />
           {tools === undefined ? (
             <p className="mt-6 text-[var(--muted)]">Loading tools...</p>
-          ) : tools.length === 0 ? (
-            <p className="mt-6 rounded-2xl border border-dashed border-[var(--line)] bg-[var(--surface)] p-8 text-[var(--muted)]">
-              No tools are listed yet. Sign in to add the first one.
+          ) : visible.length === 0 ? (
+            <p className="frost-panel mt-6 rounded-[20px] p-8 text-[var(--muted)]">
+              {tools.length === 0
+                ? "No tools are listed yet. Sign in to add the first one."
+                : "No available tools match that search."}
             </p>
           ) : (
-            <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-              {tools.map((tool) => (
-                <li
+            <ul className="mt-6 grid gap-5 sm:grid-cols-2">
+              {visible.map((tool, index) => (
+                <PublicToolCard
                   key={`${tool.category}-${tool.name}`}
-                  className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5"
-                >
-                  <p className="font-medium text-[var(--ink)]">{tool.name}</p>
-                  <p className="mt-1 text-sm text-[var(--muted)]">
-                    {tool.category}
-                  </p>
-                </li>
+                  name={tool.name}
+                  category={tool.category}
+                  stagger={index}
+                />
               ))}
             </ul>
           )}

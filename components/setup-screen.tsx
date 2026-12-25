@@ -15,7 +15,7 @@ export function SetupScreen({ missingKeys }: SetupScreenProps) {
         Borrow what you need. Lend what you don&apos;t. Add the missing keys
         below, then restart the dev server.
       </p>
-      <ul className="mt-8 space-y-2 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6">
+      <ul className="frost-panel mt-8 space-y-2 rounded-[20px] p-6">
         {missingKeys.map((key) => (
           <li key={key} className="font-mono text-sm text-[var(--ink)]">
             {key}
