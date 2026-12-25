@@ -1,4 +1,4 @@
-import { CategoryArt } from "./category-art";
+import { ToolPhoto } from "./tool-photo";
 
 type PublicToolCardProps = {
   name: string;
@@ -16,7 +16,7 @@ export function PublicToolCard({
       className="market-card cascade-item"
       style={{ ["--stagger" as string]: stagger }}
     >
-      <CategoryArt category={category} title={name} />
+      <ToolPhoto name={name} category={category} pill="Available" />
       <div className="p-5">
         <p className="eyebrow-pill">{category}</p>
         <p className="mt-3 font-medium text-[var(--ink)]">{name}</p>

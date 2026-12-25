@@ -29,7 +29,7 @@ export function PublicHome() {
   return (
     <div className="min-h-screen">
       <header className="sticky top-0 z-10 px-4 pt-4">
-        <div className="liquid-glass mx-auto flex w-full max-w-5xl items-center justify-between rounded-[24px] px-5 py-4">
+        <div className="liquid-glass liquid-glass-nav mx-auto flex w-full max-w-6xl items-center justify-between rounded-[24px] px-5 py-4">
           <p className="font-serif text-2xl">LendLoop</p>
           <Show when="signed-out">
             <SignInButton mode="modal">
@@ -44,7 +44,7 @@ export function PublicHome() {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-5xl px-6 py-16">
+      <main className="mx-auto w-full max-w-6xl px-6 py-16">
         <p className="text-sm font-medium tracking-[0.18em] text-[var(--forest)] uppercase">
           Neighborhood tools
         </p>
@@ -73,7 +73,7 @@ export function PublicHome() {
                 : "No available tools match that search."}
             </p>
           ) : (
-            <ul className="mt-6 grid gap-5 sm:grid-cols-2">
+            <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {visible.map((tool, index) => (
                 <PublicToolCard
                   key={`${tool.category}-${tool.name}`}

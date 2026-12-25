@@ -14,9 +14,9 @@
   --sage: #7d9a86;
   --sand: #d8c09a;
   --teal: #6f9b96;
-  --glass-fill: rgba(255, 252, 247, 0.58);
-  --glass-stroke: rgba(255, 255, 255, 0.72);
-  --glass-rim: rgba(255, 255, 255, 0.9);
+  --glass-fill: rgba(255, 255, 255, 0.5);
+  --glass-stroke: rgba(255, 255, 255, 0.58);
+  --glass-rim: rgba(255, 255, 255, 0.92);
   --shadow-hairline: 0 0 0 1px rgba(36, 48, 40, 0.06);
   --shadow-ambient: 0 10px 30px rgba(54, 62, 52, 0.08);
   --shadow-lift: 0 18px 40px rgba(44, 95, 78, 0.12);
@@ -133,13 +133,27 @@ textarea {
   -webkit-backdrop-filter: blur(20px) saturate(160%);
 }
 
+.liquid-glass-nav {
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 18px 44px rgba(36, 48, 40, 0.1),
+    0 2px 8px rgba(36, 48, 40, 0.04);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+}
+
 .frost-panel {
   background: var(--frost);
   border: 1px solid rgba(226, 217, 204, 0.9);
   box-shadow: var(--shadow-hairline), var(--shadow-ambient);
 }
 
-.market-card {
+.market-card,
+.host-card,
+.request-card,
+.admin-row {
   overflow: hidden;
   border-radius: var(--radius-card);
   background: var(--frost);
@@ -149,29 +163,191 @@ textarea {
     box-shadow var(--motion-med) var(--ease-spring);
 }
 
-.market-card:hover {
+.market-card:hover,
+.host-card:hover,
+.request-card:hover,
+.admin-row:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-hairline), var(--shadow-lift);
 }
 
-.market-art {
+.tool-photo,
+.tool-thumb {
+  position: relative;
   overflow: hidden;
-  height: 9rem;
+  background: #e7dfd1;
 }
 
-.market-art svg {
-  display: block;
-  width: 100%;
-  height: 100%;
+.tool-photo {
+  aspect-ratio: 4 / 3;
 }
 
-.market-art-zoom {
+.tool-thumb {
+  width: 148px;
+  height: 111px;
+  flex-shrink: 0;
+  border-radius: 16px;
+}
+
+.tool-photo-zoom {
   transform-origin: center;
   transition: transform var(--motion-slow) var(--ease-spring);
 }
 
-.market-card:hover .market-art-zoom {
-  transform: scale(1.03);
+.market-card:hover .tool-photo-zoom,
+.host-card:hover .tool-photo-zoom,
+.request-card:hover .tool-photo-zoom,
+.admin-row:hover .tool-photo-zoom,
+.dialog-panel:hover .tool-photo-zoom {
+  transform: scale(1.04);
+}
+
+.photo-pill {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.28rem 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  color: var(--forest-dark);
+  background: rgba(255, 255, 255, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 8px 18px rgba(36, 48, 40, 0.08);
+  backdrop-filter: blur(16px) saturate(170%);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+}
+
+.host-card,
+.request-card,
+.admin-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.host-card-body,
+.request-card-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.host-card-actions,
+.request-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  transition:
+    transform var(--motion-med) var(--ease-spring),
+    opacity var(--motion-med) var(--ease-spring);
+}
+
+.host-card:hover .host-card-actions,
+.request-card:hover .request-card-actions {
+  transform: translateY(-1px);
+}
+
+@media (min-width: 768px) {
+  .host-card,
+  .request-card,
+  .admin-row {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .host-card-actions,
+  .request-card-actions {
+    margin-left: auto;
+    justify-content: flex-end;
+  }
+}
+
+.date-pill,
+.neighbor-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 999px;
+  padding: 0.28rem 0.7rem;
+  font-size: 0.78rem;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(226, 217, 204, 0.9);
+}
+
+.neighbor-avatar,
+.account-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  color: var(--forest-dark);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(125, 154, 134, 0.22)),
+    rgba(232, 236, 230, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 0 0 1px rgba(255, 255, 255, 0.7);
+}
+
+.neighbor-avatar {
+  width: 1.4rem;
+  height: 1.4rem;
+  font-size: 0.62rem;
+}
+
+.account-chip {
+  width: 2.15rem;
+  height: 2.15rem;
+  font-size: 0.72rem;
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  transition:
+    transform var(--motion-fast) var(--ease-spring),
+    box-shadow var(--motion-fast) var(--ease-spring);
+}
+
+.account-chip:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 0 0 1px rgba(125, 154, 134, 0.35),
+    0 8px 16px rgba(44, 95, 78, 0.1);
+}
+
+.account-chip:active {
+  transform: scale(0.97);
+}
+
+.status-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.status-steps {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+}
+
+.status-step {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: rgba(92, 103, 95, 0.22);
+}
+
+.status-step.is-complete {
+  background: var(--forest);
 }
 
 .eyebrow-pill {
@@ -202,8 +378,12 @@ textarea {
     color var(--motion-fast) var(--ease-spring);
 }
 
+.btn:hover {
+  transform: translateY(-1px);
+}
+
 .btn:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 .btn-primary {
@@ -235,6 +415,10 @@ textarea {
   background: transparent;
 }
 
+.btn-danger:hover {
+  background: rgba(240, 221, 214, 0.55);
+}
+
 .field {
   width: 100%;
   border-radius: 14px;
@@ -244,17 +428,45 @@ textarea {
   color: var(--ink);
 }
 
+.nav-link {
+  transition: color var(--motion-fast) var(--ease-spring);
+}
+
+.nav-link:hover {
+  color: var(--ink);
+}
+
+.nav-link.is-active:hover {
+  color: white;
+}
+
+.nav-hover-pill,
 .nav-lens {
   position: absolute;
   top: 0;
-  bottom: 0;
+  left: 0;
   border-radius: 999px;
-  background: rgba(44, 95, 78, 0.92);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  pointer-events: none;
   transition:
     transform var(--motion-med) var(--ease-spring),
     width var(--motion-med) var(--ease-spring),
+    height var(--motion-med) var(--ease-spring),
     opacity var(--motion-fast) var(--ease-spring);
+}
+
+.nav-hover-pill {
+  z-index: 0;
+  background: rgba(255, 255, 255, 0.46);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+}
+
+.nav-lens {
+  z-index: 1;
+  background: rgba(44, 95, 78, 0.92);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 .cascade-item {
@@ -267,7 +479,7 @@ textarea {
 }
 
 .dialog-panel {
-  animation: rise-in var(--motion-med) var(--ease-spring) both;
+  animation: dialog-spring var(--motion-slow) var(--ease-spring) both;
 }
 
 @keyframes drift-sage {
@@ -301,10 +513,10 @@ textarea {
   to { opacity: 1; }
 }
 
-@keyframes rise-in {
+@keyframes dialog-spring {
   from {
     opacity: 0;
-    transform: translateY(12px) scale(0.98);
+    transform: translateY(16px) scale(0.96);
   }
   to {
     opacity: 1;
@@ -318,29 +530,56 @@ textarea {
   .dialog-backdrop,
   .dialog-panel,
   .market-card,
-  .market-art-zoom,
+  .host-card,
+  .request-card,
+  .admin-row,
+  .tool-photo-zoom,
   .btn,
-  .nav-lens {
+  .nav-lens,
+  .nav-hover-pill,
+  .nav-link,
+  .account-chip,
+  .host-card-actions,
+  .request-card-actions {
     animation: none !important;
     transition: none !important;
   }
 
   .market-card:hover,
-  .market-card:hover .market-art-zoom,
-  .btn:active {
+  .host-card:hover,
+  .request-card:hover,
+  .admin-row:hover,
+  .market-card:hover .tool-photo-zoom,
+  .host-card:hover .tool-photo-zoom,
+  .request-card:hover .tool-photo-zoom,
+  .admin-row:hover .tool-photo-zoom,
+  .dialog-panel:hover .tool-photo-zoom,
+  .btn:hover,
+  .btn:active,
+  .account-chip:hover,
+  .account-chip:active,
+  .host-card:hover .host-card-actions,
+  .request-card:hover .request-card-actions {
     transform: none;
   }
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  .liquid-glass {
+  .liquid-glass,
+  .liquid-glass-nav,
+  .photo-pill,
+  .nav-hover-pill,
+  .account-chip {
     background: rgba(255, 252, 247, 0.96);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
 
   .frost-panel,
-  .market-card {
+  .market-card,
+  .host-card,
+  .request-card,
+  .admin-row {
     background: #fffdf9;
   }
 }

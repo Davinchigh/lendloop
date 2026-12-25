@@ -1,6 +1,6 @@
 "use client";
 
-import { CategoryArt } from "./category-art";
+import { ToolPhoto } from "./tool-photo";
 import { UiButton } from "./ui-button";
 
 type BorrowDialogProps = {
@@ -29,7 +29,7 @@ export function BorrowDialog({
   return (
     <div className="dialog-backdrop fixed inset-0 z-20 flex items-center justify-center bg-[rgba(36,48,40,0.28)] px-4">
       <div className="dialog-panel frost-panel w-full max-w-md overflow-hidden rounded-[20px]">
-        <CategoryArt category={category} title={name} />
+        <ToolPhoto name={name} category={category} />
         <div className="p-6">
           <p className="eyebrow-pill">{category}</p>
           <h2 className="mt-3 font-serif text-2xl">Borrow {name}</h2>

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { ToolCategory } from "@/convex/lib/constants";
-import { CategoryArt } from "./category-art";
-import { StatusBadge } from "./status-badge";
+import { statusLabel } from "./status-badge";
+import { ToolPhoto } from "./tool-photo";
 import { TrustedBadge } from "./trusted-badge";
 
 type ToolCardProps = {
@@ -27,25 +27,26 @@ export function ToolCard({
   stagger = 0,
   actions,
 }: ToolCardProps) {
-  const meta = [category, condition, lenderDisplayName].filter(Boolean).join(" · ");
+  const meta = [condition, lenderDisplayName].filter(Boolean).join(" · ");
+  const pill =
+    available === undefined
+      ? undefined
+      : statusLabel(available ? "available" : "loaned");
 
   return (
     <li
       className="market-card cascade-item"
       style={{ ["--stagger" as string]: stagger }}
     >
-      <CategoryArt category={category} title={name} />
+      <ToolPhoto name={name} category={category} pill={pill} />
       <div className="flex flex-col gap-3 p-5">
         <div>
           <p className="eyebrow-pill">{category}</p>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <h2 className="text-xl font-medium">{name}</h2>
-            {available === undefined ? null : (
-              <StatusBadge status={available ? "available" : "loaned"} />
-            )}
             {trustedLender ? <TrustedBadge /> : null}
           </div>
-          {meta && (condition || lenderDisplayName) ? (
+          {meta ? (
             <p className="mt-2 text-sm text-[var(--muted)]">{meta}</p>
           ) : null}
           {description ? (
