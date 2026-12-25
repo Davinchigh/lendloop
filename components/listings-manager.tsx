@@ -12,6 +12,7 @@ import {
 } from "@/convex/lib/constants";
 import { mutationErrorMessage } from "@/lib/format";
 import { AppShell } from "./app-shell";
+import { AuthGate, useSignedIn } from "./auth-gate";
 import { StatusBadge } from "./status-badge";
 
 type ListingForm = {
@@ -29,7 +30,8 @@ const EMPTY_FORM: ListingForm = {
 };
 
 export function ListingsManager() {
-  const listings = useQuery(api.tools.listMine);
+  const signedIn = useSignedIn();
+  const listings = useQuery(api.tools.listMine, signedIn ? {} : "skip");
   const createListing = useMutation(api.tools.create);
   const updateListing = useMutation(api.tools.update);
   const removeListing = useMutation(api.tools.remove);
@@ -54,6 +56,7 @@ export function ListingsManager() {
 
   return (
     <AppShell>
+      <AuthGate>
       <h1 className="font-serif text-4xl">My Listings</h1>
       <p className="mt-2 text-[var(--muted)]">
         Add a tool, update its details, or remove it from the board.
@@ -183,6 +186,7 @@ export function ListingsManager() {
           </li>
         ))}
       </ul>
+      </AuthGate>
     </AppShell>
   );
 }

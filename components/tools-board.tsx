@@ -7,13 +7,19 @@ import type { Id } from "@/convex/_generated/dataModel";
 import { TOOL_CATEGORIES } from "@/convex/lib/constants";
 import { mutationErrorMessage } from "@/lib/format";
 import { AppShell } from "./app-shell";
+import { AuthGate, useSignedIn } from "./auth-gate";
 import { StatusBadge } from "./status-badge";
 
 export function ToolsBoard() {
+  const signedIn = useSignedIn();
   const [category, setCategory] = useState<string>("");
   const tools = useQuery(
     api.tools.listBoard,
-    category ? { category: category as (typeof TOOL_CATEGORIES)[number] } : {},
+    signedIn
+      ? category
+        ? { category: category as (typeof TOOL_CATEGORIES)[number] }
+        : {}
+      : "skip",
   );
   const requestLoan = useMutation(api.loans.request);
   const [activeTool, setActiveTool] = useState<Id<"tools"> | null>(null);
@@ -43,6 +49,7 @@ export function ToolsBoard() {
 
   return (
     <AppShell>
+      <AuthGate>
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
           <h1 className="font-serif text-4xl">All Tools</h1>
@@ -148,6 +155,7 @@ export function ToolsBoard() {
           </div>
         </div>
       ) : null}
+      </AuthGate>
     </AppShell>
   );
 }

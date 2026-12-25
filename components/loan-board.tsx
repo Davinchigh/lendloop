@@ -5,6 +5,7 @@ import { api } from "@/convex/_generated/api";
 import { formatDateRange, mutationErrorMessage } from "@/lib/format";
 import { ActivityLine } from "./activity-line";
 import { AppShell } from "./app-shell";
+import { AuthGate, useSignedIn } from "./auth-gate";
 import { StatusBadge } from "./status-badge";
 import { useState } from "react";
 
@@ -13,8 +14,10 @@ type LoanBoardProps = {
 };
 
 export function LoanBoard({ mode }: LoanBoardProps) {
+  const signedIn = useSignedIn();
   const loans = useQuery(
     mode === "mine" ? api.loans.listMine : api.loans.listIncoming,
+    signedIn ? {} : "skip",
   );
   const cancel = useMutation(api.loans.cancel);
   const approve = useMutation(api.loans.approve);
@@ -33,6 +36,7 @@ export function LoanBoard({ mode }: LoanBoardProps) {
 
   return (
     <AppShell>
+      <AuthGate>
       <h1 className="font-serif text-4xl">
         {mode === "mine" ? "My Requests" : "Incoming Requests"}
       </h1>
@@ -109,6 +113,7 @@ export function LoanBoard({ mode }: LoanBoardProps) {
           </li>
         ))}
       </ul>
+      </AuthGate>
     </AppShell>
   );
 }
