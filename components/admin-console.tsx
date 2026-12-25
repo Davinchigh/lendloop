@@ -4,11 +4,13 @@ import { useMutation, useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api";
 import { formatDateRange, mutationErrorMessage } from "@/lib/format";
 import { AppShell } from "./app-shell";
+import { AuthGate, useSignedIn } from "./auth-gate";
 import { StatusBadge } from "./status-badge";
 import { useState } from "react";
 
 export function AdminConsole() {
-  const me = useQuery(api.users.current);
+  const signedIn = useSignedIn();
+  const me = useQuery(api.users.current, signedIn ? {} : "skip");
   const loans = useQuery(api.admin.listLoans, me?.role === "admin" ? {} : "skip");
   const tools = useQuery(api.admin.listTools, me?.role === "admin" ? {} : "skip");
   const lenders = useQuery(
@@ -30,6 +32,7 @@ export function AdminConsole() {
 
   return (
     <AppShell>
+      <AuthGate>
       <h1 className="font-serif text-4xl">Admin Console</h1>
       {me && me.role !== "admin" ? (
         <p className="mt-4 text-[var(--muted)]">
@@ -118,6 +121,7 @@ export function AdminConsole() {
           </section>
         </div>
       ) : null}
+      </AuthGate>
     </AppShell>
   );
 }
