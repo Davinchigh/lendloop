@@ -38,7 +38,7 @@ Every seed listing resolves to a local JPEG under `public/images/tools/`. Catego
 
 1. **Ambient canvas.** A fixed, non-interactive mesh sits behind every route. Soft sage, sand, and teal light fields drift slowly over alabaster, with a faint editorial grain. Glass controls need this color field in order to refract, and the floating nav is translucent enough for the mesh and scrolling cards to glow through.
 
-2. **Liquid Glass chrome.** The top bar uses `rgba(255, 255, 255, 0.50)`, `backdrop-filter: blur(24px) saturate(180%)`, a 1px specular top rim, and a soft ambient shadow. Category filters and search stay on the slightly denser glass fill. A sliding lens marks the active nav item and the active category. A frosted hover pill follows the pointer across those links.
+2. **Liquid Glass chrome.** The top bar floats above the page on `rgba(255, 255, 255, 0.46)`, `backdrop-filter: blur(24px) saturate(180%)`, a 1px specular top rim, and a soft ambient shadow. Because the bar is fixed, the warm mesh and scrolling cards glow softly through it. Category filters and search stay on the slightly denser glass fill. A sliding lens marks the active nav item and the active category. A frosted hover pill follows the pointer across those links.
 
 3. **Account chip.** The signed-in control is a muted sage glass circle with initials and a hairline ring, sized to sit inside the translucent bar without a saturated accent clash.
 

@@ -19,7 +19,7 @@ export function FilterBar({
   const activeKey = category || "all";
 
   return (
-    <div className="liquid-glass mt-8 flex flex-col gap-3 rounded-[22px] p-3 md:flex-row md:items-center md:justify-between">
+    <div className="liquid-glass mt-8 flex flex-col gap-3 rounded-[22px] p-3 backdrop-blur-[20px] backdrop-saturate-150 md:flex-row md:items-center md:justify-between">
       <SlidingLens activeKey={activeKey} className="min-w-0">
         <FilterChip
           lensKey="all"
