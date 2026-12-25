@@ -27,7 +27,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     <div className="min-h-screen">
       <EnsureUser />
       <header className="fixed inset-x-0 top-0 z-10 px-4 pt-4">
-        <div className="liquid-glass liquid-glass-nav mx-auto flex w-full max-w-6xl flex-col gap-4 rounded-[24px] px-5 py-4 backdrop-blur-[24px] backdrop-saturate-[1.8] md:flex-row md:items-center md:justify-between">
+        <div className="liquid-glass liquid-glass-nav mx-auto flex w-full max-w-6xl flex-col gap-4 rounded-[24px] px-5 py-4 md:flex-row md:items-center md:justify-between">
           <Link href="/" className="font-serif text-2xl text-[var(--ink)]">
             LendLoop
           </Link>

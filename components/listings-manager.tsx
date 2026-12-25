@@ -157,37 +157,46 @@ export function ListingsManager() {
                 variant="thumb"
               />
               <div className="host-card-body">
-                <p className="eyebrow-pill">{tool.category}</p>
-                <div className="mt-2 flex flex-wrap items-center gap-2">
-                  <h2 className="text-xl font-medium">{tool.name}</h2>
-                  <StatusBadge status={tool.available ? "available" : "loaned"} />
+                <div className="host-card-meta">
+                  <p className="eyebrow-pill">{tool.category}</p>
+                  <p className="text-sm text-[var(--muted)]">{tool.condition}</p>
                 </div>
-                <p className="mt-1 text-sm text-[var(--muted)]">{tool.condition}</p>
-                <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)]">
+                <h2 className="mt-2 text-xl font-medium">{tool.name}</h2>
+                <p className="mt-2 line-clamp-2 min-h-[3rem] text-sm leading-6 text-[var(--muted)]">
                   {tool.description}
                 </p>
+                <p className="mt-auto pt-3 text-sm text-[var(--muted)]">
+                  {tool.available
+                    ? "Ready for neighbors to borrow."
+                    : "Currently out on loan."}
+                </p>
               </div>
-              <div className="host-card-actions">
-                <UiButton
-                  variant="secondary"
-                  onClick={() => {
-                    setEditingId(tool._id);
-                    setForm({
-                      name: tool.name,
-                      category: tool.category,
-                      condition: tool.condition,
-                      description: tool.description,
-                    });
-                  }}
-                >
-                  Edit
-                </UiButton>
-                <UiButton
-                  variant="danger"
-                  onClick={() => void removeListing({ toolId: tool._id })}
-                >
-                  Delete
-                </UiButton>
+              <div className="host-card-side">
+                <div className="work-card-panel">
+                  <StatusBadge status={tool.available ? "available" : "loaned"} />
+                  <div className="host-card-actions">
+                    <UiButton
+                      variant="secondary"
+                      onClick={() => {
+                        setEditingId(tool._id);
+                        setForm({
+                          name: tool.name,
+                          category: tool.category,
+                          condition: tool.condition,
+                          description: tool.description,
+                        });
+                      }}
+                    >
+                      Edit
+                    </UiButton>
+                    <UiButton
+                      variant="danger"
+                      onClick={() => void removeListing({ toolId: tool._id })}
+                    >
+                      Delete
+                    </UiButton>
+                  </div>
+                </div>
               </div>
             </li>
           ))}

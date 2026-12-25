@@ -25,6 +25,8 @@ const CATEGORY_IMAGE_SLUGS: Record<string, string> = {
 
 export type ToolImageSize = "full" | "sm";
 
+const IMAGE_VERSION = "v4c";
+
 export function slugifyToolName(name: string): string {
   return name
     .trim()
@@ -38,9 +40,11 @@ export function resolveCategoryImage(
   size: ToolImageSize = "full",
 ): string {
   const slug = CATEGORY_IMAGE_SLUGS[category] ?? "home";
-  return size === "sm"
-    ? `/images/categories/${slug}-sm.jpg`
-    : `/images/categories/${slug}.jpg`;
+  const file =
+    size === "sm"
+      ? `/images/categories/${slug}-sm.jpg`
+      : `/images/categories/${slug}.jpg`;
+  return `${file}?v=${IMAGE_VERSION}`;
 }
 
 export function resolveToolImage(
@@ -50,9 +54,11 @@ export function resolveToolImage(
 ): string {
   const slug = slugifyToolName(name);
   if (TOOL_IMAGE_SLUGS.has(slug)) {
-    return size === "sm"
-      ? `/images/tools/${slug}-sm.jpg`
-      : `/images/tools/${slug}.jpg`;
+    const file =
+      size === "sm"
+        ? `/images/tools/${slug}-sm.jpg`
+        : `/images/tools/${slug}.jpg`;
+    return `${file}?v=${IMAGE_VERSION}`;
   }
   return resolveCategoryImage(category, size);
 }

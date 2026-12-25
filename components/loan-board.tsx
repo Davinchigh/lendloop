@@ -2,7 +2,11 @@
 
 import { useMutation, useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api";
-import { formatDateRange, mutationErrorMessage } from "@/lib/format";
+import {
+  formatDateRange,
+  loanStatusNote,
+  mutationErrorMessage,
+} from "@/lib/format";
 import { ActivityLine } from "./activity-line";
 import { AppShell } from "./app-shell";
 import { AuthGate, useSignedIn } from "./auth-gate";
@@ -59,14 +63,11 @@ export function LoanBoard({ mode }: LoanBoardProps) {
             >
               <ToolPhoto name={loan.toolName} variant="thumb" />
               <div className="request-card-body">
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="work-card-heading">
                   <h2 className="text-xl font-medium">{loan.toolName}</h2>
-                  <StatusTrack status={loan.status} />
+                  <ActivityLine activity={loan.latestActivity} />
                 </div>
-                <div className="mt-3 flex flex-wrap items-center gap-2">
-                  <span className="date-pill">
-                    {formatDateRange(loan.startDate, loan.endDate)}
-                  </span>
+                <div className="mt-3 flex w-full flex-wrap items-center justify-between gap-2">
                   <NeighborChip
                     name={
                       mode === "mine"
@@ -74,48 +75,58 @@ export function LoanBoard({ mode }: LoanBoardProps) {
                         : loan.borrowerDisplayName
                     }
                   />
+                  <span className="date-pill">
+                    {formatDateRange(loan.startDate, loan.endDate)}
+                  </span>
                 </div>
-                <div className="mt-3">
-                  <ActivityLine activity={loan.latestActivity} />
-                </div>
+                <p className="mt-3 text-sm leading-6 text-[var(--ink)]">
+                  {loanStatusNote(loan.status, mode)}
+                </p>
               </div>
-              <div className="request-card-actions">
-                {mode === "mine" && loan.status === "pending" ? (
-                  <UiButton
-                    variant="secondary"
-                    onClick={() => void run(() => cancel({ loanId: loan._id }))}
-                  >
-                    Cancel request
-                  </UiButton>
-                ) : null}
-                {mode === "incoming" && loan.status === "pending" ? (
-                  <>
-                    <UiButton
-                      onClick={() =>
-                        void run(() => approve({ loanId: loan._id }))
-                      }
-                    >
-                      Approve
-                    </UiButton>
-                    <UiButton
-                      variant="secondary"
-                      onClick={() =>
-                        void run(() => decline({ loanId: loan._id }))
-                      }
-                    >
-                      Decline
-                    </UiButton>
-                  </>
-                ) : null}
-                {mode === "incoming" && loan.status === "approved" ? (
-                  <UiButton
-                    onClick={() =>
-                      void run(() => markReturned({ loanId: loan._id }))
-                    }
-                  >
-                    Mark returned
-                  </UiButton>
-                ) : null}
+              <div className="request-card-side">
+                <div className="work-card-panel">
+                  <StatusTrack status={loan.status} />
+                  <div className="request-card-actions">
+                    {mode === "mine" && loan.status === "pending" ? (
+                      <UiButton
+                        variant="secondary"
+                        onClick={() =>
+                          void run(() => cancel({ loanId: loan._id }))
+                        }
+                      >
+                        Cancel request
+                      </UiButton>
+                    ) : null}
+                    {mode === "incoming" && loan.status === "pending" ? (
+                      <>
+                        <UiButton
+                          onClick={() =>
+                            void run(() => approve({ loanId: loan._id }))
+                          }
+                        >
+                          Approve
+                        </UiButton>
+                        <UiButton
+                          variant="secondary"
+                          onClick={() =>
+                            void run(() => decline({ loanId: loan._id }))
+                          }
+                        >
+                          Decline
+                        </UiButton>
+                      </>
+                    ) : null}
+                    {mode === "incoming" && loan.status === "approved" ? (
+                      <UiButton
+                        onClick={() =>
+                          void run(() => markReturned({ loanId: loan._id }))
+                        }
+                      >
+                        Mark returned
+                      </UiButton>
+                    ) : null}
+                  </div>
+                </div>
               </div>
             </li>
           ))}

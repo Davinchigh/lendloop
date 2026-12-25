@@ -7,13 +7,24 @@ type ActivityLineProps = {
 export function ActivityLine({ activity }: ActivityLineProps) {
   if (!activity) {
     return (
-      <p className="text-sm text-[var(--muted)]">No automation activity yet</p>
+      <p className="work-card-kicker text-sm text-[var(--muted)]">No recent updates</p>
     );
   }
 
   return (
-    <p className="text-sm text-[var(--muted)]">
-      {activity.message} {formatRelativeTime(activity.createdAt)}
+    <p className="work-card-kicker text-sm text-[var(--muted)]">
+      {humanizeActivity(activity.message)} {formatRelativeTime(activity.createdAt)}
     </p>
   );
+}
+
+function humanizeActivity(message: string): string {
+  const normalized = message.trim().toLowerCase();
+  if (normalized.startsWith("notification")) {
+    return "Updated";
+  }
+  if (normalized.startsWith("reminder")) {
+    return "Reminder noted";
+  }
+  return message;
 }
