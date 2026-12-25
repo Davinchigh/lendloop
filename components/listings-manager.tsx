@@ -13,7 +13,8 @@ import {
 import { mutationErrorMessage } from "@/lib/format";
 import { AppShell } from "./app-shell";
 import { AuthGate, useSignedIn } from "./auth-gate";
-import { ToolCard } from "./tool-card";
+import { StatusBadge } from "./status-badge";
+import { ToolPhoto } from "./tool-photo";
 import { UiButton } from "./ui-button";
 
 type ListingForm = {
@@ -64,7 +65,7 @@ export function ListingsManager() {
         </p>
 
         <form
-          className="frost-panel mt-8 grid gap-4 rounded-[20px] p-6"
+          className="frost-panel mt-8 grid gap-4 rounded-[20px] p-5"
           onSubmit={(event) => {
             event.preventDefault();
             void saveListing();
@@ -117,7 +118,7 @@ export function ListingsManager() {
           <label className="text-sm">
             Short description
             <textarea
-              className="field mt-1 min-h-24"
+              className="field mt-1 min-h-20"
               value={form.description}
               onChange={(event) =>
                 setForm({ ...form, description: event.target.value })
@@ -143,41 +144,52 @@ export function ListingsManager() {
           </div>
         </form>
 
-        <ul className="mt-8 grid gap-5 md:grid-cols-2">
+        <ul className="mt-8 grid gap-4">
           {listings?.map((tool, index) => (
-            <ToolCard
+            <li
               key={tool._id}
-              name={tool.name}
-              category={tool.category}
-              condition={tool.condition}
-              description={tool.description}
-              available={tool.available}
-              stagger={index}
-              actions={
-                <>
-                  <UiButton
-                    variant="secondary"
-                    onClick={() => {
-                      setEditingId(tool._id);
-                      setForm({
-                        name: tool.name,
-                        category: tool.category,
-                        condition: tool.condition,
-                        description: tool.description,
-                      });
-                    }}
-                  >
-                    Edit
-                  </UiButton>
-                  <UiButton
-                    variant="danger"
-                    onClick={() => void removeListing({ toolId: tool._id })}
-                  >
-                    Delete
-                  </UiButton>
-                </>
-              }
-            />
+              className="host-card cascade-item"
+              style={{ ["--stagger" as string]: index }}
+            >
+              <ToolPhoto
+                name={tool.name}
+                category={tool.category}
+                variant="thumb"
+              />
+              <div className="host-card-body">
+                <p className="eyebrow-pill">{tool.category}</p>
+                <div className="mt-2 flex flex-wrap items-center gap-2">
+                  <h2 className="text-xl font-medium">{tool.name}</h2>
+                  <StatusBadge status={tool.available ? "available" : "loaned"} />
+                </div>
+                <p className="mt-1 text-sm text-[var(--muted)]">{tool.condition}</p>
+                <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)]">
+                  {tool.description}
+                </p>
+              </div>
+              <div className="host-card-actions">
+                <UiButton
+                  variant="secondary"
+                  onClick={() => {
+                    setEditingId(tool._id);
+                    setForm({
+                      name: tool.name,
+                      category: tool.category,
+                      condition: tool.condition,
+                      description: tool.description,
+                    });
+                  }}
+                >
+                  Edit
+                </UiButton>
+                <UiButton
+                  variant="danger"
+                  onClick={() => void removeListing({ toolId: tool._id })}
+                >
+                  Delete
+                </UiButton>
+              </div>
+            </li>
           ))}
         </ul>
       </AuthGate>
