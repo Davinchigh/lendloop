@@ -68,11 +68,33 @@ export function ToolsBoard() {
     <AppShell>
       <AuthGate>
         <div>
-          <h1 className="font-serif text-4xl">All Tools</h1>
-          <p className="mt-2 text-[var(--muted)]">
+          <h1 className="page-title">All Tools</h1>
+          <p className="page-copy">
             Filter by category and request a tool that is free to borrow.
           </p>
         </div>
+
+        <section className="kpi-grid mt-6">
+          <article className="kpi-card">
+            <p className="text-sm text-[var(--muted)]">Listed tools</p>
+            <p className="kpi-value">{tools?.length ?? "..."}</p>
+            <p className="kpi-delta is-up">On the neighborhood board</p>
+          </article>
+          <article className="kpi-card">
+            <p className="text-sm text-[var(--muted)]">Available</p>
+            <p className="kpi-value">
+              {tools ? tools.filter((tool) => tool.available).length : "..."}
+            </p>
+            <p className="kpi-delta is-up">Ready to request</p>
+          </article>
+          <article className="kpi-card">
+            <p className="text-sm text-[var(--muted)]">Borrowed</p>
+            <p className="kpi-value">
+              {tools ? tools.filter((tool) => !tool.available).length : "..."}
+            </p>
+            <p className="kpi-delta is-warn">Currently out on loan</p>
+          </article>
+        </section>
 
         <FilterBar
           category={category}
@@ -84,11 +106,11 @@ export function ToolsBoard() {
         {tools === undefined ? (
           <p className="mt-8 text-[var(--muted)]">Loading tools...</p>
         ) : visible.length === 0 ? (
-          <p className="frost-panel mt-8 rounded-[20px] p-8 text-[var(--muted)]">
+          <p className="frost-panel mt-8 p-8 text-[var(--muted)]">
             No tools match that search.
           </p>
         ) : (
-          <ul className="mt-8 grid items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <ul className="mt-8 grid items-stretch gap-4 md:grid-cols-2 xl:grid-cols-3">
             {visible.map((tool, index) => (
               <ToolCard
                 key={tool._id}

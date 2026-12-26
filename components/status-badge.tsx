@@ -1,11 +1,11 @@
 const STATUS_STYLES: Record<string, string> = {
-  pending: "bg-[#f3e6c8] text-[#6d5420]",
-  approved: "bg-[#dce8e1] text-[#1e4337]",
-  declined: "bg-[#f0ddd6] text-[#7a3d2c]",
-  returned: "bg-[#e4e7ea] text-[#3d474f]",
-  cancelled: "bg-[#ece7e1] text-[#5c564e]",
-  available: "bg-[#dce8e1] text-[#1e4337]",
-  loaned: "bg-[#f3e6c8] text-[#6d5420]",
+  pending: "bg-[rgba(245,185,66,0.12)] text-[#f5b942]",
+  approved: "bg-[rgba(52,211,153,0.12)] text-[#34d399]",
+  declined: "bg-[rgba(240,113,103,0.12)] text-[#f07167]",
+  returned: "bg-[rgba(139,139,147,0.14)] text-[#c4c4cc]",
+  cancelled: "bg-[rgba(139,139,147,0.14)] text-[#8b8b93]",
+  available: "bg-[rgba(52,211,153,0.12)] text-[#34d399]",
+  loaned: "bg-[rgba(245,185,66,0.12)] text-[#f5b942]",
 };
 
 const STATUS_LABELS: Record<string, string> = {
@@ -29,10 +29,10 @@ export function statusLabel(status: string): string {
 }
 
 export function StatusBadge({ status }: { status: string }) {
-  const style = STATUS_STYLES[status] ?? "bg-[#ece7e1] text-[#5c564e]";
+  const style = STATUS_STYLES[status] ?? "bg-[rgba(139,139,147,0.14)] text-[#8b8b93]";
   return (
     <span
-      className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold tracking-wide transition-colors duration-200 ${style}`}
+      className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold tracking-wide ${style}`}
     >
       {statusLabel(status)}
     </span>

@@ -5,17 +5,17 @@ type SetupScreenProps = {
 export function SetupScreen({ missingKeys }: SetupScreenProps) {
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-2xl flex-col justify-center px-6 py-16">
-      <p className="text-sm font-medium tracking-[0.18em] text-[var(--forest)] uppercase">
+      <p className="text-sm font-medium tracking-[0.18em] text-[var(--muted)] uppercase">
         LendLoop
       </p>
-      <h1 className="mt-4 font-serif text-4xl text-[var(--ink)]">
+      <h1 className="page-title mt-4 text-4xl">
         Finish local setup
       </h1>
       <p className="mt-4 max-w-xl text-lg leading-8 text-[var(--muted)]">
         Borrow what you need. Lend what you don&apos;t. Add the missing keys
         below, then restart the dev server.
       </p>
-      <ul className="frost-panel mt-8 space-y-2 rounded-[20px] p-6">
+      <ul className="frost-panel mt-8 space-y-2 p-6">
         {missingKeys.map((key) => (
           <li key={key} className="font-mono text-sm text-[var(--ink)]">
             {key}

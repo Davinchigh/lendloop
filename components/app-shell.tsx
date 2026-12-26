@@ -1,66 +1,210 @@
 "use client";
 
-import { Show, SignInButton } from "@clerk/nextjs";
+import { Show, SignInButton, useUser } from "@clerk/nextjs";
 import { useQuery } from "convex/react";
+import {
+  ArrowLeftRight,
+  ClipboardList,
+  House,
+  Inbox,
+  LayoutGrid,
+  Menu,
+  Search,
+  Shield,
+  Wrench,
+} from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { api } from "@/convex/_generated/api";
 import { AccountChip } from "./account-chip";
+import { CommandPalette } from "./command-palette";
 import { EnsureUser } from "./ensure-user";
-import { SlidingLens } from "./sliding-lens";
 import { UiButton } from "./ui-button";
 
-const NAV = [
-  { href: "/tools", label: "All Tools" },
-  { href: "/listings", label: "My Listings" },
-  { href: "/requests", label: "My Requests" },
-  { href: "/incoming", label: "Incoming Requests" },
-];
+const PAGE_TITLES: Record<string, string> = {
+  "/": "Marketplace",
+  "/tools": "Catalog",
+  "/listings": "My Listings",
+  "/requests": "My Requests",
+  "/incoming": "Incoming Requests",
+  "/admin": "Admin Console",
+};
 
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const me = useQuery(api.users.current);
-  const items = me?.role === "admin" ? [...NAV, { href: "/admin", label: "Admin Console" }] : NAV;
+  const { user } = useUser();
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const isAdmin = me?.role === "admin";
+  const title = PAGE_TITLES[pathname] ?? "LendLoop";
 
   return (
-    <div className="min-h-screen">
+    <div className="app-shell">
       <EnsureUser />
-      <header className="fixed inset-x-0 top-0 z-10 px-4 pt-4">
-        <div className="liquid-glass liquid-glass-nav mx-auto flex w-full max-w-6xl flex-col gap-4 rounded-[24px] px-5 py-4 md:flex-row md:items-center md:justify-between">
-          <Link href="/" className="font-serif text-2xl text-[var(--ink)]">
-            LendLoop
-          </Link>
-          <nav className="flex flex-wrap items-center gap-2">
-            <SlidingLens activeKey={pathname}>
-              {items.map((item) => {
-                const active = pathname === item.href;
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    data-lens-key={item.href}
-                    className={`nav-link relative z-10 rounded-full px-3 py-1.5 text-sm ${
-                      active ? "is-active text-white" : "text-[var(--muted)]"
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                );
-              })}
-            </SlidingLens>
-            <Show when="signed-out">
-              <SignInButton mode="modal">
-                <UiButton className="px-4 py-1.5">Sign in to lend or borrow</UiButton>
-              </SignInButton>
-            </Show>
-            <Show when="signed-in">
-              <AccountChip />
-            </Show>
+      <aside className={`app-sidebar ${sidebarOpen ? "is-open" : ""}`}>
+        <Link href="/" className="app-brand" onClick={() => setSidebarOpen(false)}>
+          <span className="app-brand-mark">
+            <Wrench size={14} />
+          </span>
+          <span className="app-brand-name">LendLoop</span>
+        </Link>
+
+        <button
+          type="button"
+          className="sidebar-search"
+          onClick={() => setPaletteOpen(true)}
+        >
+          <Search size={14} />
+          <span className="sidebar-search-label">Search...</span>
+          <span className="kbd">⌘K</span>
+        </button>
+
+        <nav className="nav-group" aria-label="Marketplace">
+          <p className="nav-group-label">Marketplace</p>
+          <NavItem
+            href="/"
+            active={pathname === "/"}
+            icon={<House />}
+            onClick={() => setSidebarOpen(false)}
+          >
+            Home
+          </NavItem>
+          <NavItem
+            href="/tools"
+            active={pathname === "/tools"}
+            icon={<LayoutGrid />}
+            onClick={() => setSidebarOpen(false)}
+          >
+            Catalog
+          </NavItem>
+        </nav>
+
+        <nav className="nav-group" aria-label="Lending">
+          <p className="nav-group-label">Lending</p>
+          <NavItem
+            href="/listings"
+            active={pathname === "/listings"}
+            icon={<ClipboardList />}
+            onClick={() => setSidebarOpen(false)}
+          >
+            My Listings
+          </NavItem>
+          <NavItem
+            href="/incoming"
+            active={pathname === "/incoming"}
+            icon={<Inbox />}
+            onClick={() => setSidebarOpen(false)}
+          >
+            Incoming Requests
+          </NavItem>
+        </nav>
+
+        <nav className="nav-group" aria-label="Borrowing">
+          <p className="nav-group-label">Borrowing</p>
+          <NavItem
+            href="/requests"
+            active={pathname === "/requests"}
+            icon={<ArrowLeftRight />}
+            onClick={() => setSidebarOpen(false)}
+          >
+            My Requests
+          </NavItem>
+        </nav>
+
+        {isAdmin ? (
+          <nav className="nav-group" aria-label="System">
+            <p className="nav-group-label">System</p>
+            <NavItem
+              href="/admin"
+              active={pathname === "/admin"}
+              icon={<Shield />}
+              onClick={() => setSidebarOpen(false)}
+            >
+              Admin Console
+            </NavItem>
           </nav>
+        ) : null}
+
+        <div className="sidebar-spacer" />
+
+        <Show when="signed-out">
+          <SignInButton mode="modal">
+            <UiButton className="w-full">Sign in to lend or borrow</UiButton>
+          </SignInButton>
+        </Show>
+        <Show when="signed-in">
+          <div className="sidebar-user">
+            <AccountChip />
+            <div className="sidebar-user-copy">
+              <p className="sidebar-user-name">
+                {user?.fullName || user?.firstName || "Neighbor"}
+              </p>
+              <p className="sidebar-user-role">
+                {isAdmin ? "Admin" : me?.trustedLender ? "Trusted Lender" : "Neighbor"}
+              </p>
+            </div>
+          </div>
+        </Show>
+      </aside>
+
+      <div className="app-main">
+        <div className="mobile-bar">
+          <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={() => setSidebarOpen((open) => !open)}
+            aria-label="Open navigation"
+          >
+            <Menu size={16} />
+          </button>
+          <p className="app-topbar-title">{title}</p>
+          <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={() => setPaletteOpen(true)}
+            aria-label="Search"
+          >
+            <Search size={16} />
+          </button>
         </div>
-      </header>
-      <main className="mx-auto w-full max-w-6xl px-6 pb-10 pt-28 md:pt-32">{children}</main>
+        <header className="app-topbar">
+          <p className="app-topbar-title">{title}</p>
+        </header>
+        <main className="app-content">{children}</main>
+      </div>
+
+      <CommandPalette
+        open={paletteOpen}
+        onOpenChange={setPaletteOpen}
+        isAdmin={Boolean(isAdmin)}
+      />
     </div>
+  );
+}
+
+function NavItem({
+  href,
+  active,
+  icon,
+  onClick,
+  children,
+}: {
+  href: string;
+  active: boolean;
+  icon: ReactNode;
+  onClick: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <Link
+      href={href}
+      className={`nav-item ${active ? "is-active" : ""}`}
+      onClick={onClick}
+    >
+      {icon}
+      {children}
+    </Link>
   );
 }

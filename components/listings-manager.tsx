@@ -59,13 +59,35 @@ export function ListingsManager() {
   return (
     <AppShell>
       <AuthGate>
-        <h1 className="font-serif text-4xl">My Listings</h1>
-        <p className="mt-2 text-[var(--muted)]">
+        <h1 className="page-title">My Listings</h1>
+        <p className="page-copy">
           Add a tool, update its details, or remove it from the board.
         </p>
 
+        <section className="kpi-grid mt-6">
+          <article className="kpi-card">
+            <p className="text-sm text-[var(--muted)]">Your tools</p>
+            <p className="kpi-value">{listings?.length ?? "..."}</p>
+            <p className="kpi-delta is-up">Listed on LendLoop</p>
+          </article>
+          <article className="kpi-card">
+            <p className="text-sm text-[var(--muted)]">Available</p>
+            <p className="kpi-value">
+              {listings ? listings.filter((tool) => tool.available).length : "..."}
+            </p>
+            <p className="kpi-delta is-up">Ready for neighbors</p>
+          </article>
+          <article className="kpi-card">
+            <p className="text-sm text-[var(--muted)]">On loan</p>
+            <p className="kpi-value">
+              {listings ? listings.filter((tool) => !tool.available).length : "..."}
+            </p>
+            <p className="kpi-delta is-warn">Waiting to come back</p>
+          </article>
+        </section>
+
         <form
-          className="frost-panel mt-8 grid gap-4 rounded-[20px] p-5"
+          className="frost-panel mt-8 grid gap-4 p-5"
           onSubmit={(event) => {
             event.preventDefault();
             void saveListing();
@@ -125,7 +147,7 @@ export function ListingsManager() {
               }
             />
           </label>
-          {error ? <p className="text-sm text-[#7a3d2c]">{error}</p> : null}
+          {error ? <p className="error-copy text-sm">{error}</p> : null}
           <div className="flex gap-2">
             <UiButton type="submit">
               {editingId ? "Save changes" : "List tool"}

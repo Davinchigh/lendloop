@@ -21,9 +21,7 @@ export function FilterBar({
   const activeKey = category || "all";
 
   return (
-    <div
-      className={`liquid-glass flex flex-col gap-3 rounded-[22px] p-3 md:flex-row md:items-center md:justify-between ${className}`}
-    >
+    <div className={`filter-bar ${className}`}>
       <SlidingLens activeKey={activeKey} className="min-w-0">
         <FilterChip
           lensKey="all"
@@ -73,7 +71,7 @@ function FilterChip({
       type="button"
       data-lens-key={lensKey}
       className={`nav-link relative z-10 rounded-full px-3 py-1.5 text-sm ${
-        active ? "is-active text-white" : "text-[var(--muted)]"
+        active ? "is-active" : ""
       }`}
       onClick={onClick}
     >

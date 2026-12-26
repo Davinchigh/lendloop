@@ -18,7 +18,7 @@ export function AuthGate({ children }: AuthGateProps) {
 
   if (!isAuthenticated) {
     return (
-      <div className="frost-panel rounded-[20px] p-8">
+      <div className="frost-panel p-8">
         <p className="text-lg text-[var(--ink)]">Sign in to lend or borrow.</p>
         <p className="mt-2 text-[var(--muted)]">
           The board is private to neighbors who have an account.

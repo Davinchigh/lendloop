@@ -14,7 +14,22 @@ export function Providers({ children }: { children: ReactNode }) {
   }
 
   return (
-    <ClerkProvider>
+    <ClerkProvider
+      appearance={{
+        variables: {
+          colorPrimary: "#f5f5f7",
+          colorPrimaryForeground: "#0b0b0c",
+          colorBackground: "#121214",
+          colorForeground: "#f5f5f7",
+          colorMutedForeground: "#8b8b93",
+          colorInput: "#0b0b0c",
+          colorInputForeground: "#f5f5f7",
+          colorNeutral: "#f5f5f7",
+          colorDanger: "#f07167",
+          borderRadius: "8px",
+        },
+      }}
+    >
       <ConvexProviderWithClerk client={convex} useAuth={useAuth}>
         {children}
       </ConvexProviderWithClerk>

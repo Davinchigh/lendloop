@@ -47,33 +47,36 @@ export function AdminConsole() {
   return (
     <AppShell>
       <AuthGate>
-        <h1 className="font-serif text-4xl">Admin Console</h1>
+        <h1 className="page-title">Admin Console</h1>
         {me && me.role !== "admin" ? (
           <p className="mt-4 text-[var(--muted)]">
             This page is only available to admins.
           </p>
         ) : null}
-        {error ? <p className="mt-4 text-sm text-[#7a3d2c]">{error}</p> : null}
+        {error ? <p className="error-copy mt-4 text-sm">{error}</p> : null}
 
         {me?.role === "admin" ? (
           <div className="mt-8 grid gap-10">
-            <div className="liquid-glass admin-stats">
-              <div className="admin-stat">
+            <div className="admin-stats">
+              <div className="admin-stat kpi-card">
                 <p className="text-sm text-[var(--muted)]">Total Tools</p>
-                <p className="admin-stat-value mt-1">{totalTools}</p>
+                <p className="admin-stat-value">{totalTools}</p>
+                <p className="kpi-delta is-up">On the board</p>
               </div>
-              <div className="admin-stat">
+              <div className="admin-stat kpi-card">
                 <p className="text-sm text-[var(--muted)]">Active Loans</p>
-                <p className="admin-stat-value mt-1">{activeLoans}</p>
+                <p className="admin-stat-value">{activeLoans}</p>
+                <p className="kpi-delta is-warn">Currently approved</p>
               </div>
-              <div className="admin-stat">
+              <div className="admin-stat kpi-card">
                 <p className="text-sm text-[var(--muted)]">Trusted Lenders</p>
-                <p className="admin-stat-value mt-1">{trustedLenders}</p>
+                <p className="admin-stat-value">{trustedLenders}</p>
+                <p className="kpi-delta is-up">Marked trusted</p>
               </div>
             </div>
 
             <section>
-              <h2 className="font-serif text-2xl">All loans</h2>
+              <h2 className="page-title text-[1.2rem]">All loans</h2>
               <ul className="mt-4 grid gap-3">
                 {loans?.map((loan, index) => (
                   <li
@@ -109,7 +112,7 @@ export function AdminConsole() {
             </section>
 
             <section>
-              <h2 className="font-serif text-2xl">Listings</h2>
+              <h2 className="page-title text-[1.2rem]">Listings</h2>
               <ul className="mt-4 grid gap-3">
                 {tools?.map((tool, index) => (
                   <li
@@ -153,7 +156,7 @@ export function AdminConsole() {
             </section>
 
             <section>
-              <h2 className="font-serif text-2xl">Trusted lenders</h2>
+              <h2 className="page-title text-[1.2rem]">Trusted lenders</h2>
               <ul className="mt-4 grid gap-3">
                 {lenders?.map((lender, index) => (
                   <li
