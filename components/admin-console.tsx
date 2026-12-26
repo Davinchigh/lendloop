@@ -53,7 +53,7 @@ export function AdminConsole() {
             This page is only available to admins.
           </p>
         ) : null}
-        {error ? <p className="mt-4 text-sm text-[#7a3d2c]">{error}</p> : null}
+        {error ? <p className="error-copy mt-4 text-sm">{error}</p> : null}
 
         {me?.role === "admin" ? (
           <div className="mt-8 grid gap-10">
@@ -61,14 +61,17 @@ export function AdminConsole() {
               <div className="admin-stat">
                 <p className="text-sm text-[var(--muted)]">Total Tools</p>
                 <p className="admin-stat-value mt-1">{totalTools}</p>
+                <p className="theme-dark-only kpi-delta is-up">On the board</p>
               </div>
               <div className="admin-stat">
                 <p className="text-sm text-[var(--muted)]">Active Loans</p>
                 <p className="admin-stat-value mt-1">{activeLoans}</p>
+                <p className="theme-dark-only kpi-delta is-warn">Currently approved</p>
               </div>
               <div className="admin-stat">
                 <p className="text-sm text-[var(--muted)]">Trusted Lenders</p>
                 <p className="admin-stat-value mt-1">{trustedLenders}</p>
+                <p className="theme-dark-only kpi-delta is-up">Marked trusted</p>
               </div>
             </div>
 

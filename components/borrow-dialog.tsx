@@ -27,7 +27,7 @@ export function BorrowDialog({
   onSubmit,
 }: BorrowDialogProps) {
   return (
-    <div className="dialog-backdrop fixed inset-0 z-20 flex items-center justify-center bg-[rgba(36,48,40,0.28)] px-4">
+    <div className="dialog-backdrop fixed inset-0 z-20 flex items-center justify-center px-4">
       <div className="dialog-panel frost-panel w-full max-w-md overflow-hidden rounded-[20px]">
         <ToolPhoto name={name} category={category} />
         <div className="p-6">
@@ -53,7 +53,7 @@ export function BorrowDialog({
               />
             </label>
           </div>
-          {error ? <p className="mt-3 text-sm text-[#7a3d2c]">{error}</p> : null}
+          {error ? <p className="error-copy mt-3 text-sm">{error}</p> : null}
           <div className="mt-5 flex justify-end gap-2">
             <UiButton variant="secondary" onClick={onCancel}>
               Cancel

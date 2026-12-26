@@ -52,7 +52,31 @@ export function LoanBoard({ mode }: LoanBoardProps) {
             ? "Track the tools you asked to borrow."
             : "Approve, decline, or mark returned for tools you lend."}
         </p>
-        {error ? <p className="mt-4 text-sm text-[#7a3d2c]">{error}</p> : null}
+        {error ? <p className="error-copy mt-4 text-sm">{error}</p> : null}
+
+        <section className="theme-dark-only kpi-grid mt-6">
+          <article className="kpi-card">
+            <p className="text-sm text-[var(--muted)]">Open requests</p>
+            <p className="kpi-value">{loans?.length ?? "..."}</p>
+            <p className="kpi-delta is-up">
+              {mode === "mine" ? "Tools you asked for" : "Requests on your tools"}
+            </p>
+          </article>
+          <article className="kpi-card">
+            <p className="text-sm text-[var(--muted)]">Pending</p>
+            <p className="kpi-value">
+              {loans ? loans.filter((loan) => loan.status === "pending").length : "..."}
+            </p>
+            <p className="kpi-delta is-warn">Waiting on a decision</p>
+          </article>
+          <article className="kpi-card">
+            <p className="text-sm text-[var(--muted)]">Approved</p>
+            <p className="kpi-value">
+              {loans ? loans.filter((loan) => loan.status === "approved").length : "..."}
+            </p>
+            <p className="kpi-delta is-up">Currently active</p>
+          </article>
+        </section>
 
         <ul className="mt-8 grid gap-4">
           {loans?.map((loan, index) => (

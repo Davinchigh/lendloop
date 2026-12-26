@@ -74,6 +74,28 @@ export function ToolsBoard() {
           </p>
         </div>
 
+        <section className="theme-dark-only kpi-grid mt-6">
+          <article className="kpi-card">
+            <p className="text-sm text-[var(--muted)]">Listed tools</p>
+            <p className="kpi-value">{tools?.length ?? "..."}</p>
+            <p className="kpi-delta is-up">On the neighborhood board</p>
+          </article>
+          <article className="kpi-card">
+            <p className="text-sm text-[var(--muted)]">Available</p>
+            <p className="kpi-value">
+              {tools ? tools.filter((tool) => tool.available).length : "..."}
+            </p>
+            <p className="kpi-delta is-up">Ready to request</p>
+          </article>
+          <article className="kpi-card">
+            <p className="text-sm text-[var(--muted)]">Borrowed</p>
+            <p className="kpi-value">
+              {tools ? tools.filter((tool) => !tool.available).length : "..."}
+            </p>
+            <p className="kpi-delta is-warn">Currently out on loan</p>
+          </article>
+        </section>
+
         <FilterBar
           category={category}
           query={query}

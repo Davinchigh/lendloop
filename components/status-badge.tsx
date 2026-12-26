@@ -1,11 +1,11 @@
-const STATUS_STYLES: Record<string, string> = {
-  pending: "bg-[#f3e6c8] text-[#6d5420]",
-  approved: "bg-[#dce8e1] text-[#1e4337]",
-  declined: "bg-[#f0ddd6] text-[#7a3d2c]",
-  returned: "bg-[#e4e7ea] text-[#3d474f]",
-  cancelled: "bg-[#ece7e1] text-[#5c564e]",
-  available: "bg-[#dce8e1] text-[#1e4337]",
-  loaned: "bg-[#f3e6c8] text-[#6d5420]",
+const STATUS_TONES: Record<string, string> = {
+  pending: "status-pending",
+  approved: "status-approved",
+  declined: "status-declined",
+  returned: "status-returned",
+  cancelled: "status-cancelled",
+  available: "status-available",
+  loaned: "status-loaned",
 };
 
 const STATUS_LABELS: Record<string, string> = {
@@ -29,14 +29,8 @@ export function statusLabel(status: string): string {
 }
 
 export function StatusBadge({ status }: { status: string }) {
-  const style = STATUS_STYLES[status] ?? "bg-[#ece7e1] text-[#5c564e]";
-  return (
-    <span
-      className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold tracking-wide transition-colors duration-200 ${style}`}
-    >
-      {statusLabel(status)}
-    </span>
-  );
+  const tone = STATUS_TONES[status] ?? "status-fallback";
+  return <span className={`status-badge ${tone}`}>{statusLabel(status)}</span>;
 }
 
 export function StatusTrack({ status }: { status: string }) {

@@ -64,6 +64,28 @@ export function ListingsManager() {
           Add a tool, update its details, or remove it from the board.
         </p>
 
+        <section className="theme-dark-only kpi-grid mt-6">
+          <article className="kpi-card">
+            <p className="text-sm text-[var(--muted)]">Your tools</p>
+            <p className="kpi-value">{listings?.length ?? "..."}</p>
+            <p className="kpi-delta is-up">Listed on LendLoop</p>
+          </article>
+          <article className="kpi-card">
+            <p className="text-sm text-[var(--muted)]">Available</p>
+            <p className="kpi-value">
+              {listings ? listings.filter((tool) => tool.available).length : "..."}
+            </p>
+            <p className="kpi-delta is-up">Ready for neighbors</p>
+          </article>
+          <article className="kpi-card">
+            <p className="text-sm text-[var(--muted)]">On loan</p>
+            <p className="kpi-value">
+              {listings ? listings.filter((tool) => !tool.available).length : "..."}
+            </p>
+            <p className="kpi-delta is-warn">Waiting to come back</p>
+          </article>
+        </section>
+
         <form
           className="frost-panel mt-8 grid gap-4 rounded-[20px] p-5"
           onSubmit={(event) => {
@@ -125,7 +147,7 @@ export function ListingsManager() {
               }
             />
           </label>
-          {error ? <p className="text-sm text-[#7a3d2c]">{error}</p> : null}
+          {error ? <p className="error-copy text-sm">{error}</p> : null}
           <div className="flex gap-2">
             <UiButton type="submit">
               {editingId ? "Save changes" : "List tool"}
