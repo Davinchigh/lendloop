@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { Fraunces, Source_Sans_3 } from "next/font/google";
+import { Fraunces, Inter, Source_Sans_3 } from "next/font/google";
 import { AmbientCanvas } from "@/components/ambient-canvas";
 import { Providers } from "@/components/providers";
 import { SetupScreen } from "@/components/setup-screen";
 import { isAppConfigured, missingConfigKeys } from "@/lib/config";
+import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 const sourceSans = Source_Sans_3({
@@ -14,6 +15,11 @@ const sourceSans = Source_Sans_3({
 const fraunces = Fraunces({
   subsets: ["latin"],
   variable: "--font-serif",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-dashboard",
 });
 
 export const metadata: Metadata = {
@@ -31,8 +37,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${sourceSans.variable} ${fraunces.variable} h-full antialiased`}
+      className={`${sourceSans.variable} ${fraunces.variable} ${inter.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className="min-h-full">
         <AmbientCanvas />
         <div className="app-frame">
